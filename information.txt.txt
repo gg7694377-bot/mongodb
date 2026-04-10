@@ -1,0 +1,150 @@
+use students
+switched to db students
+db["student_info"].find()
+{
+  _id: ObjectId('69ccc99641bc34d0cd19715b'),
+  name: 'abc',
+  age: 21
+}
+{
+  _id: ObjectId('69cccbc841bc34d0cd19715c'),
+  name: 'bsc',
+  rollno: 14,
+  email: 'g@gmail.com'
+}
+db.student_info.insertMany([{name : "xyz",ro1lno : 21},{name : "ghi",course : "cda"}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69cccd8edb1fa5703e5c9964'),
+    '1': ObjectId('69cccd8edb1fa5703e5c9965')
+  }
+}
+db.student_info.find()
+{
+  _id: ObjectId('69ccc99641bc34d0cd19715b'),
+  name: 'abc',
+  age: 21
+}
+{
+  _id: ObjectId('69cccbc841bc34d0cd19715c'),
+  name: 'bsc',
+  rollno: 14,
+  email: 'g@gmail.com'
+}
+{
+  _id: ObjectId('69cccd8edb1fa5703e5c9964'),
+  name: 'xyz',
+  ro1lno: 21
+}
+{
+  _id: ObjectId('69cccd8edb1fa5703e5c9965'),
+  name: 'ghi',
+  course: 'cda'
+}
+db.student_info.insertMany([{name : "xyz",ro1lno : 21},{name : "ghi",course : "cda"}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69ccce1edb1fa5703e5c9966'),
+    '1': ObjectId('69ccce1edb1fa5703e5c9967')
+  }
+}
+db.student_info.updateOne({name:"xyz"},{$set:{age:30}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.student_info.updateMany({name:"cds"},{course:"AI"}})
+SyntaxError: Unexpected token, expected "," (1:53)
+
+> 1 | db.student_info.updateMany({name:"cds"},{course:"AI"}})
+    |                                                      ^
+db.student_info.updateMany({name:"cds"},{$set:{course:"AI"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+db.student_info.find()
+{
+  _id: ObjectId('69ccc99641bc34d0cd19715b'),
+  name: 'abc',
+  age: 21
+}
+{
+  _id: ObjectId('69cccbc841bc34d0cd19715c'),
+  name: 'bsc',
+  rollno: 14,
+  email: 'g@gmail.com'
+}
+{
+  _id: ObjectId('69cccd8edb1fa5703e5c9964'),
+  name: 'xyz',
+  ro1lno: 21,
+  age: 30
+}
+{
+  _id: ObjectId('69cccd8edb1fa5703e5c9965'),
+  name: 'ghi',
+  course: 'cda'
+}
+{
+  _id: ObjectId('69ccce1edb1fa5703e5c9966'),
+  name: 'xyz',
+  ro1lno: 21
+}
+{
+  _id: ObjectId('69ccce1edb1fa5703e5c9967'),
+  name: 'ghi',
+  course: 'cda'
+}
+db.student_info.updateMany({name:"ghi"},{$set:{course:"AI"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+db.student_info.find()
+{
+  _id: ObjectId('69ccc99641bc34d0cd19715b'),
+  name: 'abc',
+  age: 21
+}
+{
+  _id: ObjectId('69cccbc841bc34d0cd19715c'),
+  name: 'bsc',
+  rollno: 14,
+  email: 'g@gmail.com'
+}
+{
+  _id: ObjectId('69cccd8edb1fa5703e5c9964'),
+  name: 'xyz',
+  ro1lno: 21,
+  age: 30
+}
+{
+  _id: ObjectId('69cccd8edb1fa5703e5c9965'),
+  name: 'ghi',
+  course: 'AI'
+}
+{
+  _id: ObjectId('69ccce1edb1fa5703e5c9966'),
+  name: 'xyz',
+  ro1lno: 21
+}
+{
+  _id: ObjectId('69ccce1edb1fa5703e5c9967'),
+  name: 'ghi',
+  course: 'AI'
+}
+students
+
+
